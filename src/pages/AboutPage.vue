@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
 import { useUserStore } from '../stores/user'
 import { useTodoStore } from '../stores/todo'
 
 const userStore = useUserStore()
 const todoStore = useTodoStore()
+const { isAuthenticated } = storeToRefs(userStore)
 
-// Живая статистика из сторов (по всем аккаунтам на этом устройстве, содержимое задач не показываем)
+// Живая статистика из сторов: число аккаунтов на устройстве и задачи вошедшего пользователя
+// (задачи других пользователей этому пользователю недоступны)
 const usersCount = computed(() => userStore.users.length)
 const todosCount = computed(() => todoStore.todos.length)
 const donePercent = computed(() => {
@@ -16,7 +19,15 @@ const donePercent = computed(() => {
     : 0
 })
 
-const stack = ['Vue 3', 'Vite', 'Pinia', 'Vue Router', 'Sass', 'localStorage']
+const stack = [
+  'Vue 3',
+  'TypeScript',
+  'Vite',
+  'Pinia',
+  'Vue Router',
+  'Sass',
+  'localStorage'
+]
 
 const history = [
   {
@@ -30,6 +41,10 @@ const history = [
   {
     title: 'Pinia и Vue Router',
     text: 'Появились аккаунты, личные списки задач, четыре страницы и защита страницы задач навигационным guard.'
+  },
+  {
+    title: 'Архитектура и расширение',
+    text: 'Правила, сценарии и хранение задач разделены, у задач появились даты, приоритеты и метки, а список — пять представлений.'
   }
 ]
 </script>
@@ -53,11 +68,11 @@ const history = [
           <dt class="stats__label">Аккаунтов на устройстве</dt>
           <dd class="stats__value">{{ usersCount }}</dd>
         </div>
-        <div class="stats__item">
-          <dt class="stats__label">Всего задач</dt>
+        <div v-if="isAuthenticated" class="stats__item">
+          <dt class="stats__label">Ваших задач</dt>
           <dd class="stats__value">{{ todosCount }}</dd>
         </div>
-        <div class="stats__item">
+        <div v-if="isAuthenticated" class="stats__item">
           <dt class="stats__label">Выполнено</dt>
           <dd class="stats__value">{{ donePercent }}%</dd>
         </div>
