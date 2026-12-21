@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { Todo } from '../types/todo'
+import type { Todo } from '../domain/todo'
 import TodoItem from './TodoItem.vue'
 
 defineProps<{
-  todos: Todo[]
-  total: number
+  todos: Todo[] // уже отобранные и отсортированные правилами домена
+  emptyText: string // подсказка для пустого представления
 }>()
 defineEmits<{
   toggle: [id: string]
@@ -25,11 +25,5 @@ defineEmits<{
     />
   </ul>
   <!-- v-if: пустого <ul> в DOM быть не должно, вместо него — подсказка -->
-  <p v-else class="empty">
-    {{
-      total
-        ? 'Ничего не найдено. Измените запрос или фильтр.'
-        : 'Задач пока нет. Добавьте первую кнопкой выше.'
-    }}
-  </p>
+  <p v-else class="empty">{{ emptyText }}</p>
 </template>

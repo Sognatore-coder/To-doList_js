@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import type { Todo } from '../types/todo'
+import type { Todo } from '../domain/todo'
+import { formatDateTime } from '../utils/datetime'
+import PriorityBadge from './PriorityBadge.vue'
 
 defineProps<{ todo: Todo }>()
 defineEmits<{
@@ -11,19 +13,43 @@ defineEmits<{
 
 <template>
   <li class="task" :class="{ 'task--done': todo.done }">
-    <label class="task__check">
-      <input
-        :id="`task-check-${todo.id}`"
-        class="task__checkbox"
-        type="checkbox"
-        :checked="todo.done"
-        :aria-labelledby="`task-title-${todo.id}`"
-        @change="$emit('toggle', todo.id)"
-      />
-      <span :id="`task-title-${todo.id}`" class="task__title">{{
-        todo.title
-      }}</span>
-    </label>
+    <div class="task__body">
+      <label class="task__check">
+        <input
+          :id="`task-check-${todo.id}`"
+          class="task__checkbox"
+          type="checkbox"
+          :checked="todo.done"
+          :aria-labelledby="`task-title-${todo.id}`"
+          :aria-describedby="`task-meta-${todo.id}`"
+          @change="$emit('toggle', todo.id)"
+        />
+        <span :id="`task-title-${todo.id}`" class="task__title">{{
+          todo.title
+        }}</span>
+      </label>
+
+      <!-- Приоритет, даты и метки; читается скринридером как описание чекбокса -->
+      <div :id="`task-meta-${todo.id}`" class="task__meta">
+        <PriorityBadge :priority="todo.priority" />
+        <span v-if="todo.startDate" class="task__date">
+          Начало:
+          <time :datetime="todo.startDate">{{
+            formatDateTime(todo.startDate)
+          }}</time>
+        </span>
+        <span v-if="todo.dueDate" class="task__date">
+          Дедлайн:
+          <time :datetime="todo.dueDate">{{
+            formatDateTime(todo.dueDate)
+          }}</time>
+        </span>
+        <template v-if="todo.tags.length">
+          <span class="visually-hidden">Метки:</span>
+          <span v-for="tag in todo.tags" :key="tag" class="tag">{{ tag }}</span>
+        </template>
+      </div>
+    </div>
 
     <div class="task__actions">
       <button

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Todo } from '../types/todo'
+import type { Todo } from '../domain/todo'
 import BaseModal from './BaseModal.vue'
 
 defineProps<{

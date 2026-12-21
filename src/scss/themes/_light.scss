@@ -17,4 +17,18 @@
   --danger-contrast: #ffffff;
   --focus: #2f4fd8;
   --shadow: 0 1px 2px rgb(23 32 46 / 6%);
+
+  // Приоритеты: цвет всегда дублируется текстом («Приоритет: Высокий»)
+  --priority-0-bg: #e8ecf3;
+  --priority-0-fg: #3b475c;
+  --priority-0-border: #b9c2d3;
+  --priority-1-bg: #dbe6ff;
+  --priority-1-fg: #1f3aa8;
+  --priority-1-border: #9db4f2;
+  --priority-2-bg: #ffe7c2;
+  --priority-2-fg: #7a3e00;
+  --priority-2-border: #f0b76b;
+  --priority-3-bg: #ffd9d6;
+  --priority-3-fg: #8f1d16;
+  --priority-3-border: #f0928b;
 }

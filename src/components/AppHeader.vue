@@ -15,7 +15,7 @@ const { theme, toggleTheme } = useTheme()
 const { announce } = useAnnouncer()
 
 function onLogout() {
-  todoStore.resetFilters() // поиск и фильтр одного пользователя не должны достаться следующему
+  todoStore.reset() // задачи, поиск и фильтры одного пользователя не должны достаться следующему
   userStore.logout()
   announce('Вы вышли из аккаунта')
   router.push({ name: 'login' })

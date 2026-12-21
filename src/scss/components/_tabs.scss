@@ -1,0 +1,34 @@
+@use '../utils' as *;
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(1);
+  padding: space(1);
+  border: 1px solid var(--border);
+  border-radius: $radius-md;
+  background: var(--surface);
+
+  &__tab {
+    flex: 1 1 auto;
+    min-height: $tap-target;
+    padding: 0 space(3);
+    border: 0;
+    border-radius: $radius-sm;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 600;
+    transition:
+      background-color $transition,
+      color $transition;
+
+    &:hover {
+      color: var(--text);
+    }
+
+    &[aria-selected='true'] {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+  }
+}

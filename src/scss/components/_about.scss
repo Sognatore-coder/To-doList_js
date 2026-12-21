@@ -47,9 +47,7 @@
   display: grid;
   gap: space(3);
 
-  @include up(sm) {
-    grid-template-columns: repeat(3, 1fr);
-  }
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
 
   &__item {
     padding: space(4);

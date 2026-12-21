@@ -15,8 +15,14 @@
 
   @include up(md) {
     grid-template-columns: 1fr auto;
-    align-items: center;
+    align-items: end;
   }
+}
+
+// Панель вкладки: содержимое вкладки «Поиск» / «На сегодня» / …
+.todo__panel {
+  display: grid;
+  gap: space(4);
 }
 
 // Страница задач

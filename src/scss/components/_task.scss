@@ -23,9 +23,16 @@
     background-color $transition,
     border-color $transition;
 
+  &__body {
+    display: grid;
+    flex: 1;
+    gap: space(1);
+    min-width: 0;
+    padding-block: space(1);
+  }
+
   &__check {
     display: flex;
-    flex: 1;
     align-items: center;
     gap: space(3);
     min-width: 0;
@@ -46,6 +53,17 @@
     overflow-wrap: anywhere;
   }
 
+  // Приоритет, даты и метки — под названием, по левому краю текста
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: space(1) space(2);
+    padding-left: calc(#{rem(22)} + #{space(3)});
+    color: var(--text-muted);
+    font-size: rem(14);
+  }
+
   &__actions {
     display: flex;
     flex: none;
@@ -63,4 +81,42 @@
   border-radius: $radius-md;
   text-align: center;
   color: var(--text-muted);
+}
+
+.priority {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+  padding: 0 space(2);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: rem(13);
+  font-weight: 600;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: rem(8);
+    height: rem(8);
+    border-radius: 50%;
+    background: currentcolor;
+  }
+
+  @each $level in 0, 1, 2, 3 {
+    &--#{$level} {
+      border-color: var(--priority-#{$level}-border);
+      background: var(--priority-#{$level}-bg);
+      color: var(--priority-#{$level}-fg);
+    }
+  }
+}
+
+.tag {
+  padding: 0 space(2);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-hover);
+  color: var(--text);
+  font-size: rem(13);
+  overflow-wrap: anywhere;
 }
